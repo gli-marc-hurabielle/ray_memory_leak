@@ -1,0 +1,42 @@
+# Ignore Python bytecode files
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore virtual environment directories
+.venv/
+venv/
+env/
+
+# Ignore local environment files
+.env
+
+# Ignore test-related files
+tests/
+test_*.py
+*_test.py
+
+# Ignore Git-related files
+.git/
+.gitignore
+
+# Ignore IDE-related files
+.vscode/
+.idea/
+
+# Ignore build-related files
+build/
+dist/
+*.egg-info/
+target/
+proto_gen/
+
+# Ignore Docker-related files
+Dockerfile
+docker-compose.yml
+
+# Ignore other common files
+*.log
+*.tmp
+*.md
+*.txt

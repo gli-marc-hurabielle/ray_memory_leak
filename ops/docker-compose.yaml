@@ -1,0 +1,38 @@
+services:
+  head:
+    image: ray_memory_leak:latest
+    command: ["bash", "-c", "ls && pwd && ray start --head --metrics-export-port=9200 --dashboard-host=0.0.0.0 --num-cpus=0 && serve deploy ./ops/ray_serve_config.yaml && sleep infinity"]
+    ports:
+      - "8265:8265"
+      - "6379:6379"
+    expose:
+      - "8265"
+      - "6379"
+    networks: [ray]
+    build:
+      context: ../
+      dockerfile: ./ops/dockerfile
+
+  worker:
+    image: ray_memory_leak:latest
+    depends_on: [head]
+    command: >
+      ray start --address=head:6379 --num-cpus=1 --block
+    networks: [ray]
+    deploy:
+      replicas: 5
+    build:
+      context: ../
+      dockerfile: ./ops/dockerfile
+
+  load:
+    image: grafana/k6:latest
+    command: run /tmp/loadtest/load.js
+    environment:
+      - TARGET_ENDPOINT=http://worker:8000/deployment_app_1/deployment_1
+    networks: [ray]
+    volumes:
+      - ./loadtest:/tmp/loadtest
+
+networks:
+  ray:

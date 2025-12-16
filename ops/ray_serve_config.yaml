@@ -1,0 +1,30 @@
+# This file was generated using the `serve build` command on Ray v2.34.0.
+# serve build vulkan_serve.app:infer_app vulkan_serve.app:calibrate_app
+
+proxy_location: EveryNode
+
+http_options:
+  host: 0.0.0.0
+  port: 8000
+
+grpc_options:
+  port: 9000
+  grpc_servicer_functions: []
+
+logging_config:
+  encoding: TEXT
+  log_level: INFO
+  logs_dir: null
+  enable_access_log: true
+
+applications:
+- name: deployment_app_1
+  route_prefix: /deployment_app_1
+  import_path: ray_memory_leak.app:deployment_1_app
+  args: {}
+  runtime_env: {}
+  deployments:
+  - name: Deployment
+    num_replicas: 40
+    ray_actor_options:
+      num_cpus: 0.1

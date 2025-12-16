@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "ray-memory-leak"
+version = "0.1.0"
+description = ""
+authors = ["Marc Hurabielle <marc.hurabielle@gausslabs.ai>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+ray = { version = "2.9.3", extras = ["serve"] }
+numpy="*"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

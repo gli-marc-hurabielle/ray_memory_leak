@@ -1,0 +1,23 @@
+FROM python:3.11-slim@sha256:6ed5bff4d7d377e2a27d9285553b8c21cfccc4f00881de1b24c9bc8d90016e82
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    wget \
+    vim \
+    libgomp1 \
+    curl \
+    gdb \
+    htop \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV POETRY_VERSION=1.7.1
+RUN pip install "poetry==$POETRY_VERSION"
+
+WORKDIR /app/ray_memory_leak
+COPY pyproject.toml poetry.lock ./
+
+RUN poetry config virtualenvs.create false
+RUN poetry install --no-interaction --no-root
+COPY ./ /app/ray_memory_leak
+RUN poetry install --no-interaction --only-root
+ENV RAY_DEDUP_LOGS=0
