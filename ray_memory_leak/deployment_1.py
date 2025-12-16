@@ -8,7 +8,7 @@ from logging import getLogger
 logger = getLogger("ray.serve.deployment_1")
 
 
-@serve.deployment(route_prefix="/deployment_1")
+@serve.deployment()
 class Deployment:
     def __init__(self, config: dict[str, str]):
         self._counter = 0

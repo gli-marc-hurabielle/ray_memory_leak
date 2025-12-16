@@ -7,7 +7,7 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.11"
-ray = { version = "2.9.3", extras = ["serve"] }
+ray = { version = "2.52.1", extras = ["serve"] }
 numpy="*"
 
 
